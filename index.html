@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zehra Nur Türkarslan | CV & Portfolyo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient-1: #fff5f8;
+      --bg-gradient-2: #ffe4ee;
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --pink-primary: #d96b94;
+      --pink-dark: #b34972;
+      --pink-soft: #fce8f0;
+      --pink-border: #f5cddc;
+      --text-main: #3d2c33;
+      --text-muted: #755b65;
+      --shadow: 0 18px 45px rgba(217, 107, 148, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(135deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 40px;
+      overflow-x: hidden;
+    }
+
+    /* Arka planda yumuşak dekoratif baloncuklar */
+    .bg-blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(60px);
+      z-index: -1;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .blob-1 { width: 320px; height: 320px; background: #ffc2d9; top: -80px; left: -60px; }
+    .blob-2 { width: 380px; height: 380px; background: #ffe0ec; bottom: -100px; right: -80px; }
+
+    /* Üst Araç Çubuğu (PDF, Paylaş, Çeviri) */
+    .toolbar {
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tool-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-tool {
+      border: 1.5px solid var(--pink-border);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--pink-dark);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 12px rgba(217, 107, 148, 0.08);
+    }
+
+    .btn-tool:hover {
+      background: var(--pink-primary);
+      color: #fff;
+      border-color: var(--pink-primary);
+      transform: translateY(-2px);
+    }
+
+    .btn-tool.primary {
+      background: var(--pink-primary);
+      color: #fff;
+      border-color: var(--pink-primary);
+    }
+
+    .btn-tool.primary:hover {
+      background: var(--pink-dark);
+      border-color: var(--pink-dark);
+    }
+
+    /* Sayfa Noktaları / Sekmeler */
+    .step-nav {
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .step-pill {
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .step-pill.active {
+      background: #fff;
+      color: var(--pink-dark);
+      border-color: var(--pink-border);
+      box-shadow: 0 4px 14px rgba(217, 107, 148, 0.16);
+    }
+
+    /* Ana Kart Alanı */
+    .card-container {
+      width: 100%;
+      max-width: 920px;
+      position: relative;
+    }
+
+    .page-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid var(--pink-border);
+      border-radius: 28px;
+      padding: 36px 40px;
+      box-shadow: var(--shadow);
+      display: none;
+      animation: pageIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .page-card.active {
+      display: block;
+    }
+
+    @keyframes pageIn {
+      from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .page-badge {
+      display: inline-block;
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.3rem;
+      color: var(--pink-dark);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.85rem;
+      color: var(--pink-dark);
+      margin-bottom: 14px;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      color: var(--pink-dark);
+      margin-bottom: 6px;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.72;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    /* Fotoğraf Kutuları */
+    .photo-frame {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 3px solid var(--pink-soft);
+      background: linear-gradient(145deg, #fff0f5, #fce0ec);
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 10px 24px rgba(217, 107, 148, 0.14);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-placeholder {
+      padding: 20px;
+      color: var(--pink-dark);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .photo-caption {
+      background: #fff;
+      width: 100%;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Bilgi Kutucukları */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 18px 0 6px;
+    }
+
+    .info-box {
+      background: var(--pink-soft);
+      border: 1px solid var(--pink-border);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+
+    .info-box .label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .info-box .value {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Liste / Yetkinlik Etiketleri */
+    .clean-list {
+      list-style: none;
+      margin: 12px 0;
+    }
+
+    .clean-list li {
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+
+    .clean-list li::before {
+      content: "✿";
+      position: absolute;
+      left: 0;
+      color: var(--pink-primary);
+      font-size: 0.95rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      background: #fff;
+      border: 1.5px solid var(--pink-border);
+      color: var(--pink-dark);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* Alt Sayfa Değiştirme Butonları */
+    .page-footer-nav {
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .btn-nav {
+      background: #fff;
+      border: 1.5px solid var(--pink-border);
+      color: var(--pink-dark);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 12px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 18px rgba(217, 107, 148, 0.12);
+    }
+
+    .btn-nav:hover:not(:disabled) {
+      background: var(--pink-primary);
+      color: #fff;
+      border-color: var(--pink-primary);
+      transform: translateY(-2px);
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .page-counter {
+      font-weight: 800;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Bildirim (Toast) */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--pink-dark);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      opacity: 0;
+      transition: all 0.3s ease;
+      pointer-events: none;
+      z-index: 999;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Mobil Uyum */
+    @media (max-width: 720px) {
+      .split {
+        grid-template-columns: 1fr;
+      }
+      .page-card {
+        padding: 26px 22px;
+      }
+      h1 { font-size: 1.85rem; }
+      h2 { font-size: 1.55rem; }
+    }
+
+    /* PDF Çıktısı / Yazdırma Stili */
+    @media print {
+      body {
+        background: #fff !important;
+        padding: 0 !important;
+      }
+      .toolbar, .step-nav, .page-footer-nav, .bg-blob, .toast {
+        display: none !important;
+      }
+      .page-card {
+        display: block !important;
+        box-shadow: none !important;
+        border: 1.5px solid #f5cddc !important;
+        border-radius: 16px !important;
+        margin-bottom: 18px !important;
+        padding: 22px 26px !important;
+        page-break-inside: avoid;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+
+  <!-- Üst Araç Çubuğu -->
+  <div class="toolbar">
+    <div class="brand">
+      <span>🌸</span>
+      <span data-i18n="brand">Zehra Nur Türkarslan</span>
+    </div>
+    <div class="tool-buttons">
+      <button class="btn-tool" id="langBtn" onclick="toggleLanguage()">
+        🌐 <span id="langLabel">EN</span>
+      </button>
+      <button class="btn-tool" onclick="shareSite()">
+        🔗 <span data-i18n="btnShare">Paylaş</span>
+      </button>
+      <button class="btn-tool primary" onclick="exportPDF()">
+        📄 <span data-i18n="btnPdf">PDF İndir</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Sayfa Sekmeleri -->
+  <div class="step-nav" id="stepNav">
+    <button class="step-pill active" onclick="goToPage(0)" data-i18n="nav1">1. Merhaba</button>
+    <button class="step-pill" onclick="goToPage(1)" data-i18n="nav2">2. İş Deneyimim</button>
+    <button class="step-pill" onclick="goToPage(2)" data-i18n="nav3">3. Kulüp & Görevler</button>
+    <button class="step-pill" onclick="goToPage(3)" data-i18n="nav4">4. Yetenekler & İletişim</button>
+  </div>
+
+  <div class="card-container">
+    <!-- SAYFA 1: GİRİŞ & EĞİTİM -->
+    <section class="page-card active" data-page="0">
+      <div class="split">
+        <div>
+          <span class="page-badge" data-i18n="p1Badge">Kişisel CV & Portfolyo</span>
+          <h1 data-i18n="p1Title">Merhaba, ben Zehra!</h1>
+          <p data-i18n="p1Desc">
+            İstanbul Sabahattin Zaim Üniversitesi'nde <strong>Sosyal Hizmet</strong> bölümü 2. sınıf öğrencisiyim. İnsanlara dokunmayı, saha çalışmalarını ve dijital iletişimi bir araya getirmeyi seviyorum.
+          </p>
+
+          <div class="info-grid">
+            <div class="info-box">
+              <div class="label" data-i18n="lblSchool">Üniversite</div>
+              <div class="value" data-i18n="valSchool">İstanbul Sabahattin Zaim Üniversitesi</div>
+            </div>
+            <div class="info-box">
+              <div class="label" data-i18n="lblDept">Bölüm</div>
+              <div class="value" data-i18n="valDept">Sosyal Hizmet (2. Sınıf)</div>
+            </div>
+            <div class="info-box">
+              <div class="label" data-i18n="lblStudentNo">Okul Numarası</div>
+              <div class="value">050325015</div>
+            </div>
+            <div class="info-box">
+              <div class="label" data-i18n="lblLocation">Konum</div>
+              <div class="value">Başakşehir, İstanbul</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-frame">
+          <img src="zaim.jpg" alt="İstanbul Sabahattin Zaim Üniversitesi" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <div class="photo-placeholder" style="display:none;">
+            🏫<br><br>
+            <span data-i18n="phZaim">Bu alana <strong>zaim.jpg</strong> adıyla<br>üniversite fotoğrafını ekleyebilirsin.</span>
+          </div>
+          <div class="photo-caption" data-i18n="capZaim">İstanbul Sabahattin Zaim Üniversitesi</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAYFA 2: İŞ / GÖNÜLLÜLÜK DENEYİMİ -->
+    <section class="page-card" data-page="1">
+      <div class="split">
+        <div>
+          <span class="page-badge" data-i18n="p2Badge">İş & Gönüllülük Deneyimi</span>
+          <h2 data-i18n="p2Title">ACİLDER — 2 Yıllık Gönüllü Deneyim</h2>
+          <p data-i18n="p2Desc1">
+            Başakşehir'de bulunan <strong>ACİLDER (Acil İhtiyaç ve Yardım Derneği)</strong> bünyesinde 2 yıl boyunca gönüllü çalışan olarak aktif görev aldım.
+          </p>
+          <p data-i18n="p2Desc2">
+            <strong>Derneğin Kuruluş Amacı:</strong> ACİLDER; ihtiyaç sahibi birey ve ailelere destek olmak, toplumsal dayanışmayı güçlendirmek ve acil durumlarda hızlı, organize yardım ulaştırmak amacıyla faaliyet gösteren bir sivil toplum kuruluşudur.
+          </p>
+          <ul class="clean-list">
+            <li data-i18n="p2Li1">İhtiyaç sahibi ailelere yönelik yardım ve destek süreçlerinde saha görevleri aldım.</li>
+            <li data-i18n="p2Li2">Ekip içi koordinasyon ve organizasyon faaliyetlerine gönüllü olarak katkı sağladım.</li>
+            <li data-i18n="p2Li3">Sosyal hizmet alanındaki teorik bilgilerimi gerçek saha deneyimiyle pekiştirdim.</li>
+          </ul>
+        </div>
+
+        <div class="photo-frame">
+          <img src="acilder.jpg" alt="ACİLDER" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <div class="photo-placeholder" style="display:none;">
+            🤝<br><br>
+            <span data-i18n="phAcilder">Bu alana <strong>acilder.jpg</strong> adıyla<br>dernek fotoğrafını ekleyebilirsin.</span>
+          </div>
+          <div class="photo-caption" data-i18n="capAcilder">ACİLDER • 2 Yıl Gönüllü Çalışma</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAYFA 3: ÜNİVERSİTE KULÜP GÖREVLERİ -->
+    <section class="page-card" data-page="2">
+      <span class="page-badge" data-i18n="p3Badge">Üniversite & Topluluk</span>
+      <h2 data-i18n="p3Title">Sosyal Hizmet Kulübü — Yönetim Kurulu</h2>
+      <p data-i18n="p3Desc">
+        İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet Kulübü'nde <strong>Yönetim Kurulu Üyesi</strong> ve <strong>Sosyal Medya Koordinatörü</strong> olarak görev yapıyorum.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <h3 data-i18n="p3Card1Title">📱 Sosyal Medya Yönetimi</h3>
+          <p style="margin:0; font-size:0.93rem;" data-i18n="p3Card1Desc">
+            Güncel akımlara uygun video ve içerikler üretip kulübümüzün internet sayfası ve sosyal medya hesaplarında paylaşıyorum.
+          </p>
+        </div>
+        <div class="info-box">
+          <h3 data-i18n="p3Card2Title">🤝 Sponsorluk & İletişim</h3>
+          <p style="margin:0; font-size:0.93rem;" data-i18n="p3Card2Desc">
+            Etkinlik ve projelerimize destek bulmak amacıyla çeşitli şirket ve markalarla doğrudan iletişime geçerek sponsorluk görüşmeleri yürütüyorum.
+          </p>
+        </div>
+        <div class="info-box">
+          <h3 data-i18n="p3Card3Title">🎯 Etkinlik Koordinasyonu</h3>
+          <p style="margin:0; font-size:0.93rem;" data-i18n="p3Card3Desc">
+            Söyleşiler, tanıtım günleri ve öğrenci etkileşimini artıran kulüp etkinliklerinin planlama ve duyuru süreçlerini yönetiyorum.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAYFA 4: YETENEKLER & İLETİŞİM -->
+    <section class="page-card" data-page="3">
+      <span class="page-badge" data-i18n="p4Badge">Beceriler & İletişim</span>
+      <h2 data-i18n="p4Title">Öne Çıkan Yeteneklerim</h2>
+      <p data-i18n="p4Desc">
+        Hem saha çalışmalarında hem de dijital iletişim süreçlerinde aktif olarak kullandığım beceriler:
+      </p>
+
+      <div class="tags">
+        <span class="tag" data-i18n="tag1">Sosyal Medya & İçerik Üretimi</span>
+        <span class="tag" data-i18n="tag2">Sponsorluk & Kurumsal İletişim</span>
+        <span class="tag" data-i18n="tag3">Gönüllülük & Saha Çalışması</span>
+        <span class="tag" data-i18n="tag4">Etkinlik Planlama</span>
+        <span class="tag" data-i18n="tag5">Canva & Görsel Tasarım</span>
+        <span class="tag" data-i18n="tag6">Takım Çalışması & Liderlik</span>
+      </div>
+
+      <div class="info-grid" style="margin-top: 24px;">
+        <div class="info-box">
+          <div class="label" data-i18n="lblName">Ad Soyad</div>
+          <div class="value">Zehra Nur Türkarslan</div>
+        </div>
+        <div class="info-box">
+          <div class="label" data-i18n="lblCity">Konum</div>
+          <div class="value">Başakşehir, İstanbul</div>
+        </div>
+        <div class="info-box">
+          <div class="label" data-i18n="lblStatus">Durum</div>
+          <div class="value" data-i18n="valStatus">Staj & Gönüllü Projelere Açık</div>
+        </div>
+      </div>
+
+      <p style="margin-top: 18px; font-size: 0.92rem; color: var(--text-muted);" data-i18n="p4Note">
+        Bu CV sayfasını yukarıdaki <strong>"PDF İndir"</strong> butonuyla tek tıkla A4 formatında kaydedebilir veya <strong>"Paylaş"</strong> butonuyla bağlantı olarak gönderebilirsiniz.
+      </p>
+    </section>
+  </div>
+
+  <!-- Alt Sayfa Değiştirme Butonları -->
+  <div class="page-footer-nav">
+    <button class="btn-nav" id="prevBtn" onclick="changePage(-1)">
+      ← <span data-i18n="btnPrev">Önceki Sayfa</span>
+    </button>
+    <div class="page-counter" id="pageCounter">1 / 4</div>
+    <button class="btn-nav" id="nextBtn" onclick="changePage(1)">
+      <span data-i18n="btnNext">Sonraki Sayfa</span> →
+    </button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let currentPage = 0;
+    const totalPages = 4;
+    let currentLang = 'tr';
+
+    const translations = {
+      tr: {
+        brand: "Zehra Nur Türkarslan",
+        btnShare: "Paylaş",
+        btnPdf: "PDF İndir",
+        btnPrev: "Önceki Sayfa",
+        btnNext: "Sonraki Sayfa",
+        nav1: "1. Merhaba",
+        nav2: "2. İş Deneyimim",
+        nav3: "3. Kulüp & Görevler",
+        nav4: "4. Yetenekler & İletişim",
+        p1Badge: "Kişisel CV & Portfolyo",
+        p1Title: "Merhaba, ben Zehra!",
+        p1Desc: "İstanbul Sabahattin Zaim Üniversitesi'nde <strong>Sosyal Hizmet</strong> bölümü 2. sınıf öğrencisiyim. İnsanlara dokunmayı, saha çalışmalarını ve dijital iletişimi bir araya getirmeyi seviyorum.",
+        lblSchool: "Üniversite",
+        valSchool: "İstanbul Sabahattin Zaim Üniversitesi",
+        lblDept: "Bölüm",
+        valDept: "Sosyal Hizmet (2. Sınıf)",
+        lblStudentNo: "Okul Numarası",
+        lblLocation: "Konum",
+        phZaim: "Bu alana <strong>zaim.jpg</strong> adıyla<br>üniversite fotoğrafını ekleyebilirsin.",
+        capZaim: "İstanbul Sabahattin Zaim Üniversitesi",
+        p2Badge: "İş & Gönüllülük Deneyimi",
+        p2Title: "ACİLDER — 2 Yıllık Gönüllü Deneyim",
+        p2Desc1: "Başakşehir'de bulunan <strong>ACİLDER (Acil İhtiyaç ve Yardım Derneği)</strong> bünyesinde 2 yıl boyunca gönüllü çalışan olarak aktif görev aldım.",
+        p2Desc2: "<strong>Derneğin Kuruluş Amacı:</strong> ACİLDER; ihtiyaç sahibi birey ve ailelere destek olmak, toplumsal dayanışmayı güçlendirmek ve acil durumlarda hızlı, organize yardım ulaştırmak amacıyla faaliyet gösteren bir sivil toplum kuruluşudur.",
+        p2Li1: "İhtiyaç sahibi ailelere yönelik yardım ve destek süreçlerinde saha görevleri aldım.",
+        p2Li2: "Ekip içi koordinasyon ve organizasyon faaliyetlerine gönüllü olarak katkı sağladım.",
+        p2Li3: "Sosyal hizmet alanındaki teorik bilgilerimi gerçek saha deneyimiyle pekiştirdim.",
+        phAcilder: "Bu alana <strong>acilder.jpg</strong> adıyla<br>dernek fotoğrafını ekleyebilirsin.",
+        capAcilder: "ACİLDER • 2 Yıl Gönüllü Çalışma",
+        p3Badge: "Üniversite & Topluluk",
+        p3Title: "Sosyal Hizmet Kulübü — Yönetim Kurulu",
+        p3Desc: "İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet Kulübü'nde <strong>Yönetim Kurulu Üyesi</strong> ve <strong>Sosyal Medya Koordinatörü</strong> olarak görev yapıyorum.",
+        p3Card1Title: "📱 Sosyal Medya Yönetimi",
+        p3Card1Desc: "Güncel akımlara uygun video ve içerikler üretip kulübümüzün internet sayfası ve sosyal medya hesaplarında paylaşıyorum.",
+        p3Card2Title: "🤝 Sponsorluk & İletişim",
+        p3Card2Desc: "Etkinlik ve projelerimize destek bulmak amacıyla çeşitli şirket ve markalarla doğrudan iletişime geçerek sponsorluk görüşmeleri yürütüyorum.",
+        p3Card3Title: "🎯 Etkinlik Koordinasyonu",
+        p3Card3Desc: "Söyleşiler, tanıtım günleri ve öğrenci etkileşimini artıran kulüp etkinliklerinin planlama ve duyuru süreçlerini yönetiyorum.",
+        p4Badge: "Beceriler & İletişim",
+        p4Title: "Öne Çıkan Yeteneklerim",
+        p4Desc: "Hem saha çalışmalarında hem de dijital iletişim süreçlerinde aktif olarak kullandığım beceriler:",
+        tag1: "Sosyal Medya & İçerik Üretimi",
+        tag2: "Sponsorluk & Kurumsal İletişim",
+        tag3: "Gönüllülük & Saha Çalışması",
+        tag4: "Etkinlik Planlama",
+        tag5: "Canva & Görsel Tasarım",
+        tag6: "Takım Çalışması & Liderlik",
+        lblName: "Ad Soyad",
+        lblCity: "Konum",
+        lblStatus: "Durum",
+        valStatus: "Staj & Gönüllü Projelere Açık",
+        p4Note: "Bu CV sayfasını yukarıdaki <strong>\"PDF İndir\"</strong> butonuyla tek tıkla A4 formatında kaydedebilir veya <strong>\"Paylaş\"</strong> butonuyla bağlantı olarak gönderebilirsiniz.",
+        toastCopied: "Sayfa bağlantısı kopyalandı!",
+        toastLang: "Dil Türkçe olarak güncellendi."
+      },
+      en: {
+        brand: "Zehra Nur Türkarslan",
+        btnShare: "Share",
+        btnPdf: "Download PDF",
+        btnPrev: "Previous Page",
+        btnNext: "Next Page",
+        nav1: "1. Hello",
+        nav2: "2. Experience",
+        nav3: "3. Club & Roles",
+        nav4: "4. Skills & Contact",
+        p1Badge: "Personal CV & Portfolio",
+        p1Title: "Hi, I'm Zehra!",
+        p1Desc: "I am a 2nd-year <strong>Social Work</strong> student at Istanbul Sabahattin Zaim University. I love bringing together human-centered field work and digital communication.",
+        lblSchool: "University",
+        valSchool: "Istanbul Sabahattin Zaim University",
+        lblDept: "Department",
+        valDept: "Social Work (2nd Year)",
+        lblStudentNo: "Student ID",
+        lblLocation: "Location",
+        phZaim: "You can add a campus photo here<br>named <strong>zaim.jpg</strong>.",
+        capZaim: "Istanbul Sabahattin Zaim University",
+        p2Badge: "Work & Volunteering",
+        p2Title: "ACİLDER — 2 Years of Volunteering",
+        p2Desc1: "I actively worked as a volunteer for 2 years at <strong>ACİLDER</strong>, located in Başakşehir, Istanbul.",
+        p2Desc2: "<strong>Purpose of the Association:</strong> ACİLDER is a non-governmental organization dedicated to supporting individuals and families in need, strengthening social solidarity, and delivering fast, organized aid during emergencies.",
+        p2Li1: "Took active field roles in aid and support processes for families in need.",
+        p2Li2: "Contributed voluntarily to team coordination and organizational activities.",
+        p2Li3: "Reinforced my theoretical social work knowledge with real-world field experience.",
+        phAcilder: "You can add an association photo here<br>named <strong>acilder.jpg</strong>.",
+        capAcilder: "ACİLDER • 2 Years Volunteer",
+        p3Badge: "University & Community",
+        p3Title: "Social Work Club — Board Member",
+        p3Desc: "I serve as a <strong>Board Member</strong> and <strong>Social Media Coordinator</strong> at the Istanbul Sabahattin Zaim University Social Work Club.",
+        p3Card1Title: "📱 Social Media Management",
+        p3Card1Desc: "Creating trend-focused videos and content and publishing them on our club's website and social media channels.",
+        p3Card2Title: "🤝 Sponsorship & Outreach",
+        p3Card2Desc: "Reaching out directly to companies and brands to coordinate sponsorships for our club events and projects.",
+        p3Card3Title: "🎯 Event Coordination",
+        p3Card3Desc: "Planning and promoting talks, campus booth days, and student engagement activities.",
+        p4Badge: "Skills & Contact",
+        p4Title: "Key Skills",
+        p4Desc: "Skills I actively use in both field work and digital communication:",
+        tag1: "Social Media & Content Creation",
+        tag2: "Sponsorship & Corporate Communication",
+        tag3: "Volunteering & Field Work",
+        tag4: "Event Planning",
+        tag5: "Canva & Visual Design",
+        tag6: "Teamwork & Leadership",
+        lblName: "Full Name",
+        lblCity: "Location",
+        lblStatus: "Availability",
+        valStatus: "Open to Internships & Volunteering",
+        p4Note: "You can save this CV as an A4 document using the <strong>\"Download PDF\"</strong> button above, or send it via the <strong>\"Share\"</strong> button.",
+        toastCopied: "Page link copied to clipboard!",
+        toastLang: "Language switched to English."
+      }
+    };
+
+    function updateUI() {
+      const cards = document.querySelectorAll('.page-card');
+      const pills = document.querySelectorAll('.step-pill');
+
+      cards.forEach((card, i) => {
+        card.classList.toggle('active', i === currentPage);
+      });
+      pills.forEach((pill, i) => {
+        pill.classList.toggle('active', i === currentPage);
+      });
+
+      document.getElementById('prevBtn').disabled = currentPage === 0;
+      document.getElementById('nextBtn').disabled = currentPage === totalPages - 1;
+      document.getElementById('pageCounter').textContent = `${currentPage + 1} / ${totalPages}`;
+    }
+
+    function goToPage(index) {
+      if (index < 0 || index >= totalPages) return;
+      currentPage = index;
+      updateUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function changePage(step) {
+      goToPage(currentPage + step);
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'tr' ? 'en' : 'tr';
+      document.documentElement.lang = currentLang;
+      document.getElementById('langLabel').textContent = currentLang === 'tr' ? 'EN' : 'TR';
+
+      const dict = translations[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      showToast(dict.toastLang);
+    }
+
+    function exportPDF() {
+      window.print();
+    }
+
+    async function shareSite() {
+      const url = window.location.href;
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "Zehra Nur Türkarslan | CV",
+            text: currentLang === 'tr'
+              ? "Zehra Nur Türkarslan'ın etkileşimli CV sayfasına göz atabilirsiniz."
+              : "Check out Zehra Nur Türkarslan's interactive CV page.",
+            url: url
+          });
+          return;
+        } catch (err) {}
+      }
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(url);
+        showToast(translations[currentLang].toastCopied);
+      } else {
+        showToast(url);
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    updateUI();
+  </script>
+</body>
+</html>
